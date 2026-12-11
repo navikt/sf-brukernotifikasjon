@@ -28,9 +28,6 @@ class DefaultTokenValidator : TokenValidator {
 
     override fun firstValidToken(request: Request): JwtToken? {
         val result: JwtToken? = jwtTokenValidationHandler.getValidatedTokens(request.toNavRequest()).firstValidToken
-        if (result == null) {
-            File("/tmp/novalidtoken").writeText(request.toMessage())
-        }
         return result
     }
 
